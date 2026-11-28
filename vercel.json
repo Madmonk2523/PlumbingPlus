@@ -28,6 +28,14 @@
     {
       "src": "Nice plumbing text.jpg",
       "use": "@vercel/static"
+    },
+    {
+      "src": "trade-photo.webp",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "barlow-condensed-700.woff2",
+      "use": "@vercel/static"
     }
   ],
   "routes": [

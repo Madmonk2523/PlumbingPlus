@@ -1,151 +1,64 @@
-const menuToggle = document.getElementById("menuToggle");
-const siteNav = document.getElementById("siteNav");
-const leadPopup = document.getElementById("leadPopup");
-const popupClose = document.getElementById("popupClose");
-const yearNode = document.getElementById("year");
-
-if (yearNode) {
-  yearNode.textContent = String(new Date().getFullYear());
-}
-
-if (menuToggle && siteNav) {
-  menuToggle.addEventListener("click", () => {
-    const open = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!open));
-    siteNav.classList.toggle("open", !open);
-  });
-
-  siteNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menuToggle.setAttribute("aria-expanded", "false");
-      siteNav.classList.remove("open");
-    });
-  });
-}
-
-const popupStateKey = "pipesplus-popup-dismissed";
-const canShowPopup = !sessionStorage.getItem(popupStateKey);
-if (leadPopup && canShowPopup) {
-  window.setTimeout(() => {
-    leadPopup.hidden = false;
-    document.body.style.overflow = "hidden";
-  }, 2500);
-}
-
-function closePopup() {
-  if (!leadPopup) return;
-  leadPopup.hidden = true;
-  document.body.style.overflow = "";
-  sessionStorage.setItem(popupStateKey, "1");
-}
-
-if (popupClose) {
-  popupClose.addEventListener("click", closePopup);
-}
-
-if (leadPopup) {
-  leadPopup.addEventListener("click", (event) => {
-    const target = event.target;
-    if (target instanceof HTMLElement && target.dataset.closePopup === "true") {
-      closePopup();
-    }
-  });
-}
-
-function showStatus(form, text, isError = false) {
-  const status = form.querySelector(".form-status");
-  if (!status) return;
-  status.textContent = text;
-  status.classList.toggle("error", isError);
-  status.classList.toggle("success", !isError);
-}
-
-function validateFormData(data) {
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
-  const phoneOk = /^[0-9+()\-\s]{7,}$/.test(data.phone);
-  const nameOk = data.name.trim().length >= 2;
-  const messageOk = data.message.trim().length >= 8;
-
-  if (!nameOk) return "Please enter your name.";
-  if (!emailOk) return "Please enter a valid email.";
-  if (!phoneOk) return "Please enter a valid phone number.";
-  if (!messageOk) return "Please add more details to your message.";
-  return "";
-}
-
-async function handleLeadSubmit(event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!(form instanceof HTMLFormElement)) return;
-
-  const payload = {
-    name: String(form.name.value || "").trim(),
-    email: String(form.email.value || "").trim(),
-    phone: String(form.phone.value || "").trim(),
-    message: String(form.message.value || "").trim()
+'use strict';
+const form = document.querySelector('#contactForm');
+if (form) {
+  const service = form.elements.service;
+  for (const link of document.querySelectorAll('[data-service]')) {
+    link.addEventListener('click', () => { service.value = link.dataset.service; });
+  }
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('button[type=submit]');
+  const params = new URLSearchParams(location.search);
+  const abbreviate = s => (s || '').trim().replace(/[^a-z0-9._ -]/gi,'').slice(0,64);
+  const attribution = {
+    source: abbreviate(params.get('utm_source')),
+    medium: abbreviate(params.get('utm_medium')),
+    campaign: abbreviate(params.get('utm_campaign'))
   };
-
-  const validationError = validateFormData(payload);
-  if (validationError) {
-    showStatus(form, validationError, true);
-    return;
-  }
-
-  const submitButton = form.querySelector("button[type='submit']");
-  if (submitButton instanceof HTMLButtonElement) {
-    submitButton.disabled = true;
-    submitButton.textContent = "Sending...";
-  }
-
-  showStatus(form, "", false);
-
-  try {
-    const response = await fetch("/api/lead", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-      const errorResult = await response.json().catch(() => ({}));
-      throw new Error(errorResult.message || "Unable to send request");
+  const show = (text, error = false, phoneFallback = false) => {
+    status.hidden = false;
+    status.classList.toggle('error',error);
+    status.textContent = text;
+    if (phoneFallback) {
+      const phone = document.createElement('a');
+      phone.href = 'tel:+15167320980';
+      phone.textContent = 'Call (516) 732-0980';
+      status.append(' ',phone);
     }
-
-    form.reset();
-    showStatus(form, "Thanks! We’ll contact you shortly.", false);
-    if (form.id === "popupForm") {
-      window.setTimeout(closePopup, 1200);
+  };
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled || !form.reportValidity()) return;
+    const payload = Object.fromEntries(new FormData(form));
+    if (String(payload.phone).replace(/\D/g,'').length < 10) {
+      show('Enter a phone number with an area code.',true);
+      form.elements.phone.focus();
+      return;
     }
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "There was an issue sending your request. Please call us now.";
-    showStatus(form, message, true);
-  } finally {
-    if (submitButton instanceof HTMLButtonElement) {
-      submitButton.disabled = false;
-      submitButton.textContent = "Request Service Now";
-    }
-  }
-}
-
-document.querySelectorAll(".lead-form").forEach((form) => {
-  form.addEventListener("submit", handleLeadSubmit);
-});
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.hidden = true;
+    status.textContent = '';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(),12000);
+    try {
+      const response = await fetch(form.action,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({...payload,...attribution}),signal:controller.signal
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.ok !== true) {
+        const detail = response.status === 400 ? data.message : '';
+        show(detail || 'The form couldn’t send your request.',true,true);
+        return;
       }
-    });
-  },
-  {
-    threshold: 0.15
-  }
-);
-
-document.querySelectorAll(".reveal").forEach((section) => {
-  observer.observe(section);
-});
+      form.reset();
+      show('Request received. If the problem becomes urgent, call us directly.');
+    } catch {
+      show('We couldn’t confirm that the request was sent.',true,true);
+    } finally {
+      clearTimeout(timeout);
+      button.disabled = false;
+      button.textContent = 'Send service request';
+    }
+  });
+}

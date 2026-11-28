@@ -8,7 +8,7 @@ const port = process.env.PORT || 3000;
 app.disable('x-powered-by');
 app.use(express.json({limit:'12kb'}));
 app.use(express.urlencoded({extended:false,limit:'12kb'}));
-const assets = ['styles.css','script.js','logo.jpg','background.jpg','Nice plumbing text.jpg','trade-photo.webp','barlow-condensed-700.woff2'];
+const assets = ['styles.css','script.js','logo.jpg','background.jpg','Nice plumbing text.jpg','plumbing-repair.webp','kitchen-pipe.webp','barlow-condensed-700.woff2'];
 for (const file of assets) app.get('/'+encodeURIComponent(file), (req,res)=>res.sendFile(path.join(__dirname,file)));
 app.post('/api/lead',lead);
 app.get('/health',(req,res)=>res.json({status:'ok'}));

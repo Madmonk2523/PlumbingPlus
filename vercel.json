@@ -30,11 +30,15 @@
       "use": "@vercel/static"
     },
     {
-      "src": "trade-photo.webp",
+      "src": "barlow-condensed-700.woff2",
       "use": "@vercel/static"
     },
     {
-      "src": "barlow-condensed-700.woff2",
+      "src": "plumbing-repair.webp",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "kitchen-pipe.webp",
       "use": "@vercel/static"
     }
   ],

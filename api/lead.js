@@ -23,14 +23,15 @@ function validateLead(body) {
 module.exports = async (req,res) => {
   res.setHeader('Cache-Control','no-store');
   if (req.method !== 'POST') { res.setHeader('Allow','POST'); return res.status(405).json({message:'Method not allowed.'}); }
+  if (process.env.LEAD_FORM_ENABLED !== 'true') return res.status(503).json({message:'Preview only. Call (516) 732-0980 for service.'});
   if (req.headers?.['sec-fetch-site'] === 'cross-site') return res.status(403).json({message:'Open the form on the Pipes Plus site.'});
   const body = req.body && typeof req.body === 'object' ? req.body : {};
   if (clean(body.website,100)) return res.status(200).json({ok:true});
   const {lead,error} = validateLead(body);
   if (error) return res.status(400).json({message:error});
-  if (!process.env.EMAIL_APP_PASSWORD) return res.status(503).json({message:'Online requests are temporarily unavailable.'});
-  const receiver = process.env.LEAD_RECEIVER_EMAIL || 'chasemallor@gmail.com';
-  const sender = process.env.EMAIL_SENDER || 'chasemallor@gmail.com';
+  const receiver = process.env.LEAD_RECEIVER_EMAIL;
+  const sender = process.env.EMAIL_SENDER;
+  if (!process.env.EMAIL_APP_PASSWORD || !EMAIL.test(receiver || '') || !EMAIL.test(sender || '')) return res.status(503).json({message:'Online requests are temporarily unavailable.'});
   try {
     const transporter = nodemailer.createTransport({
       service:'gmail', auth:{user:sender,pass:process.env.EMAIL_APP_PASSWORD},

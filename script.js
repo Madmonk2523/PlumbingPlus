@@ -6,7 +6,9 @@ if (form) {
     link.addEventListener('click', () => { service.value = link.dataset.service; });
   }
   const status = form.querySelector('.form-status');
-  const button = form.querySelector('button[type=submit]');
+  const button = form.querySelector('button');
+  const preview = form.dataset.mode === 'preview';
+  button.type = 'submit';
   const params = new URLSearchParams(location.search);
   const abbreviate = s => (s || '').trim().replace(/[^a-z0-9._ -]/gi,'').slice(0,64);
   const attribution = {
@@ -32,6 +34,10 @@ if (form) {
     if (String(payload.phone).replace(/\D/g,'').length < 10) {
       show('Enter a phone number with an area code.',true);
       form.elements.phone.focus();
+      return;
+    }
+    if (preview) {
+      show('Preview complete. Nothing was sent.',false,true);
       return;
     }
     button.disabled = true;

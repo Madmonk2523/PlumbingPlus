@@ -12,8 +12,8 @@
 <meta property="og:description" content="24/7 plumbing calls, drain and sewer work, and water heater service on Long Island.">
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="preload" href="/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=copper-1">
-<script defer src="/script.js?v=copper-1"></script>
+<link rel="stylesheet" href="/styles.css?v=fieldwork-2">
+<script defer src="/script.js?v=fieldwork-2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"Pipes Plus Long Island","telephone":"+15167320980","areaServed":["Lindenhurst","Bay Shore","Babylon","West Islip","Deer Park","Massapequa","Suffolk County","Nassau County"],"sameAs":["https://www.google.com/maps/search/?api=1&query=Pipes+Plus+Long+Island&query_place_id=ChIJaf13-7XT6YkRwMKYrDWCNdo","https://www.facebook.com/pipes.plus.77"]}</script>
 </head>
 <body>
@@ -28,13 +28,13 @@
   <div class="shell hero-grid">
     <div class="hero-copy">
       <p class="section-label"><span class="rule"></span> Plumbing &amp; heating · Long Island</p>
-      <h1 id="hero-title">When it leaks,<br> <span>call Pipes Plus.</span></h1>
+      <h1 id="hero-title">When it leaks,<br><span>call Pipes Plus.</span></h1>
       <p class="intro">From a backed-up drain to a new water heater, get plumbing help in Nassau and Suffolk. For an urgent problem, call us directly.</p>
       <div class="actions"><a class="btn btn-primary" href="tel:+15167320980">Call (516) 732-0980</a><a class="btn btn-outline" href="#contact">Request service</a></div>
       <p class="after-hours"><span aria-hidden="true"></span> Available by phone 24/7 for urgent plumbing calls</p>
     </div>
     <figure class="hero-photo">
-      <img src="/trade-photo.webp" width="980" height="1040" alt="Hands working with a copper pipe and tubing bender" fetchpriority="high" decoding="async">
+      <img src="/plumbing-repair.webp" width="1140" height="960" alt="A plumber’s hands adjusting a fitting on an installed pipe" fetchpriority="high" decoding="async">
       <figcaption><span>Based in Lindenhurst</span><span>Nassau &amp; Suffolk</span></figcaption>
     </figure>
   </div>
@@ -49,13 +49,19 @@
     <article class="service-item"><span aria-hidden="true" class="item-no">04</span><div><h3>Fixtures &amp; renovations</h3><p>Plumbing installations for kitchens, bathrooms and commercial spaces.</p></div><a href="#contact" data-service="Fixtures or renovation" class="text-link">Discuss a project</a></article>
   </div>
 </div></section>
+<section class="section process" aria-labelledby="process-title"><div class="shell process-grid">
+  <figure class="process-photo"><img src="/kitchen-pipe.webp" alt="Hands working on a brass fitting below a cabinet" width="820" height="900" loading="lazy" decoding="async"></figure>
+  <div><p class="section-label"><span class="rule"></span> What happens next</p><h2 id="process-title">Start with a call.</h2><p>Tell us what’s happening and where you’re located. We’ll talk through the job and let you know what the next step looks like.</p>
+  <dl><div><dt>Something urgent?</dt><dd>Call directly for an active leak, overflow, or backup.</dd></div><div><dt>Planning a project?</dt><dd>Share the scope, your town, and when you’re hoping to get it done.</dd></div></dl>
+  <a class="btn btn-primary" href="tel:+15167320980">Call (516) 732-0980</a></div>
+</div></section>
 <section class="section areas" id="areas" aria-labelledby="areas-title"><div class="shell areas-grid">
   <div><p class="section-label"><span class="rule"></span> Service area</p><h2 id="areas-title">On Long Island.<br>Close to home.</h2><p>Based in Lindenhurst and serving homes and businesses in Nassau and Suffolk. Call to confirm coverage for your address.</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Pipes+Plus+Long+Island&amp;query_place_id=ChIJaf13-7XT6YkRwMKYrDWCNdo" target="_blank" rel="noopener noreferrer">See our Google business listing</a></div>
   <ul class="towns" aria-label="Example service towns"><li>Lindenhurst</li><li>Bay Shore</li><li>Babylon</li><li>West Islip</li><li>Deer Park</li><li>Massapequa</li></ul>
 </div></section>
 <section class="section contact" id="contact" aria-labelledby="contact-title"><div class="shell contact-grid">
   <div class="contact-copy"><p class="section-label"><span class="rule"></span> Request service</p><h2 id="contact-title">Tell us what’s going on.</h2><p>Leave your number and a quick description. If it can’t wait, call instead of waiting for a reply to the form.</p><a href="tel:+15167320980" class="contact-phone">(516) 732-0980</a></div>
-  <form class="lead-form" id="contactForm" action="/api/lead" method="post">
+  <form class="lead-form" id="contactForm" action="/api/lead" method="post" data-mode="preview">
     <div class="fields">
       <label>Name <input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
       <label>Phone <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required></label>
@@ -65,8 +71,8 @@
     <label>Email <span class="optional">(optional)</span><input name="email" type="email" autocomplete="email" maxlength="160"></label>
     <label>What needs attention? <textarea name="message" rows="3" maxlength="1800" placeholder="For example: the basement drain backs up when we run the washer." required></textarea></label>
     <div class="trap" aria-hidden="true"><label>Leave this blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <button type="submit" class="btn btn-primary">Send service request</button>
-    <p class="form-note">This is a request for a callback, not a confirmed appointment.</p>
+    <button type="button" class="btn btn-primary">Preview service request</button>
+    <p class="form-note">Preview only. This form does not send your information. For service, call <a href="tel:+15167320980">(516) 732-0980</a>.</p>
     <p class="form-status" role="status" aria-live="polite" hidden></p>
   </form>
 </div></section>
@@ -74,7 +80,7 @@
 <footer><div class="shell footer-row">
   <div><strong>Pipes Plus Long Island</strong><p>Plumbing &amp; heating · Lindenhurst, NY</p></div>
   <a href="tel:+15167320980">(516) 732-0980</a>
-  <details><summary>Photo credit</summary><p><a href="https://www.pexels.com/photo/close-up-of-plumber-working-with-copper-pipe-39885416/" target="_blank" rel="noopener noreferrer">Yudi Ding / Pexels</a>. Illustrative trade photo.</p></details>
+  <details><summary>Photo credit</summary><p><a href="https://www.pexels.com/photo/plumber-installs-pipe-fittings-6419128/" target="_blank" rel="noopener noreferrer">Anıl Karakaya</a> and <a href="https://www.pexels.com/photo/a-person-holding-brown-doorknob-7220892/" target="_blank" rel="noopener noreferrer">cottonbro studio</a> on Pexels. Illustrative trade photos.</p></details>
 </div></footer>
 <div class="mobile-actions" aria-label="Contact options"><a class="btn btn-primary" href="tel:+15167320980">Call Pipes Plus</a><a class="btn btn-outline" href="#contact">Request service</a></div>
 </body>

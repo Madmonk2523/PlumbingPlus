@@ -6,9 +6,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname,'../api/lead.js'),'utf8');
 
-async function request({body={},method='POST',headers={},configured=true,fail=false}={}) {
+async function request({body={},method='POST',headers={},configured=true,enabled=true,fail=false}={}) {
   const messages=[];
-  const context={module:{exports:null},process:{env:configured?{EMAIL_APP_PASSWORD:'local test',LEAD_RECEIVER_EMAIL:'leads@example.test',EMAIL_SENDER:'sender@example.test'}:{}},require:(mod)=>{
+  const context={module:{exports:null},process:{env:{...(enabled?{LEAD_FORM_ENABLED:'true'}:{}),...(configured?{EMAIL_APP_PASSWORD:'local test',LEAD_RECEIVER_EMAIL:'leads@example.test',EMAIL_SENDER:'sender@example.test'}:{})}},require:(mod)=>{
     assert.equal(mod,'nodemailer');
     return {createTransport:()=>({sendMail:async envelope=>{if(fail)throw Error();messages.push(envelope);}})};
   }};
@@ -39,4 +39,11 @@ test('does not report success without credentials or on SMTP failure',async()=>{
   const a=await request({body,configured:false}),b=await request({body,fail:true});
   assert.equal(a.res.code,503);assert.equal(b.res.code,502);
   assert.equal(a.res.body.ok,undefined);assert.equal(b.res.body.ok,undefined);
+});
+
+test('review build does not deliver a submission even with mail credentials',async()=>{
+  const {messages,res}=await request({body,enabled:false});
+  assert.equal(res.code,503);
+  assert.match(res.body.message,/Preview only/);
+  assert.equal(messages.length,0);
 });
